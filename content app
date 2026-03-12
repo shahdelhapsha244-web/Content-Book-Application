@@ -1,0 +1,107 @@
+#include <iostream>
+#include "ContactBook.h"
+#include "ContentClass.h"
+#include "ThePhoneNumber.h"
+using namespace std;
+
+int main()
+{
+    ContactBook book;
+    int choice;
+
+    do
+    {
+        cout << "\n------ Contact Book Menu ------\n";
+        cout << "1. Add a new contact\n";
+        cout << "2. Delete a contact\n";
+        cout << "3. Search for a contact\n";
+        cout << "4. Display all contacts\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        cin.ignore();
+
+        switch (choice)
+        {
+        case 1:
+        {
+            string first, last, email;
+            cout << "Enter first name: ";
+            getline(cin, first);
+            cout << "Enter last name: ";
+            getline(cin, last);
+            cout << "Enter email: ";
+            getline(cin, email);
+
+            ContentClass contact(first, last, email);
+
+            int numPhones;
+            cout << "How many phone numbers to add? ";
+            cin >> numPhones;
+            cin.ignore();
+
+            for (int i = 0; i < numPhones; i++)
+            {
+                string num, type;
+                cout << "Enter phone number: ";
+                getline(cin, num);
+                cout << "Enter phone type (e.g. mobile/home/work): ";
+                getline(cin, type);
+                contact.addPhone(num, type);
+            }
+
+            book.addContact(contact);
+            cout << "Contact added successfully!\n";
+            break;
+        }
+
+        case 2:
+        {
+            string name;
+            cout << "Enter full name of contact to delete: ";
+            getline(cin, name);
+
+            bool removed = book.removeContact(name);
+            if (removed)
+                cout << "Contact removed successfully!\n";
+            else
+                cout << "Contact not found!\n";
+            break;
+        }
+
+        case 3:
+        {
+            string name;
+            cout << "Enter full name of contact to search: ";
+            getline(cin, name);
+
+            int pos = book.searchContact(name);
+            if (pos != -1)
+            {
+                cout << "Contact found:\n";
+                book.displayContactAt(pos); //           
+            }
+            else
+            {
+                cout << "Contact not found!\n";
+            }
+            break;
+        }
+
+        case 4:
+            book.displayAllContacts();
+            break;
+
+        case 5:
+            cout << "Exiting program...\n";
+            break;
+
+        default:
+            cout << "Invalid choice! Try again.\n";
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
